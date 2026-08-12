@@ -1,6 +1,6 @@
 ---
 name: bootstrap-project
-description: Initialize a new software project using this repository's reusable principles, project template, playbooks, skills, and MCP profiles. Use when creating a repository, turning an idea into a first vertical slice, selecting initial architecture boundaries, or preparing a new project for development and deployment.
+description: Initialize a new software project using this repository's reusable principles, project template, playbooks, and skills. Use when creating a repository, turning an idea into a first vertical slice, selecting initial architecture boundaries, or preparing a new project for development and deployment. Invoke the MCP management workflow when the new project has a concrete external capability gap.
 ---
 
 # Bootstrap Project
@@ -13,7 +13,7 @@ Start with the smallest structure that makes the project understandable, testabl
 2. Read `../../playbooks/project-init.md`, `../../principles/architecture-decisions.md`, and any relevant topic under `../../principles/`.
 3. Create a project brief from `../../templates/project-brief.md`. Define outcome, non-goals, constraints, and one end-to-end vertical slice.
 4. Name the initial domain and data ownership boundaries. Record important choices in a project `decisions/` folder using `../../templates/decision.md`.
-5. Select only the skills and MCP profile required for the first slice. Do not install an extended toolset preemptively.
+5. Select only the skills required for the first slice. If an external capability is missing, invoke `$manage-project-mcp` to research the current options and install the narrowest suitable MCP in the target project. Do not use a pinned profile or install an extended toolset preemptively.
 6. Create one reproducible local command, one smoke test, and a deployment/rollback outline.
 7. Record project-specific facts under `../../projects/<project-name>/` and link reusable principles rather than copying them.
 

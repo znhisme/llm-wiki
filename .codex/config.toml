@@ -1,7 +1,0 @@
-# Project-scoped MCP configuration. Codex loads it for trusted projects.
-[mcp_servers.context7]
-command = "npx"
-args = ["-y", "@upstash/context7-mcp"]
-startup_timeout_sec = 20
-tool_timeout_sec = 60
-default_tools_approval_mode = "prompt"

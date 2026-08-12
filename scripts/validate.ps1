@@ -8,11 +8,50 @@ $required = @(
   "AGENTS.md",
   "knowledge-workflow.md",
   "knowledge-map.yml",
-  "skills\capture-project-knowledge\SKILL.md"
+  "skills\capture-project-knowledge\SKILL.md",
+  "skills\manage-project-mcp\SKILL.md",
+  "mcp\discovery.md",
+  "mcp\installation.md",
+  "mcp\updates.md",
+  "mcp\record-template.md"
 )
 
 foreach ($path in $required) {
   if (-not (Test-Path (Join-Path $repoRoot $path))) { throw "Missing required file: $path" }
+}
+
+$mcpFiles = Get-ChildItem (Join-Path $repoRoot "mcp") -Recurse -File
+$invalidMcpFiles = $mcpFiles | Where-Object { $_.Extension -ne ".md" }
+if ($invalidMcpFiles) {
+  throw "The mcp directory may contain documentation only: $($invalidMcpFiles.FullName -join ', ')"
+}
+
+$forbiddenMcpArtifacts = @(
+  (Join-Path $repoRoot ".codex\config.toml"),
+  (Join-Path $repoRoot "scripts\install-mcp.ps1")
+)
+foreach ($artifact in $forbiddenMcpArtifacts) {
+  if (Test-Path $artifact) { throw "Concrete MCP configuration or installer is not allowed: $artifact" }
+}
+
+$mcpSkill = Get-Content (Join-Path $repoRoot "skills\manage-project-mcp\SKILL.md") -Raw
+foreach ($trigger in @("mcp/", ".codex/config.toml", "install", "update")) {
+  if ($mcpSkill -notmatch [regex]::Escape($trigger)) {
+    throw "MCP management skill is missing trigger coverage: $trigger"
+  }
+}
+
+foreach ($methodFile in @("discovery.md", "installation.md", "updates.md", "record-template.md")) {
+  $documentationPath = Join-Path $repoRoot "mcp\$methodFile"
+  $skillReferencePath = Join-Path $repoRoot "skills\manage-project-mcp\references\$methodFile"
+  if (-not (Test-Path $skillReferencePath)) {
+    throw "Installed MCP skill reference is missing: $skillReferencePath"
+  }
+  $documentation = (Get-Content $documentationPath -Raw).Replace("`r`n", "`n").TrimEnd()
+  $skillReference = (Get-Content $skillReferencePath -Raw).Replace("`r`n", "`n").TrimEnd()
+  if ($documentation -ne $skillReference) {
+    throw "MCP documentation and installed-skill reference are out of sync: $methodFile"
+  }
 }
 
 $skillDirs = Get-ChildItem (Join-Path $repoRoot "skills") -Directory |

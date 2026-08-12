@@ -14,7 +14,7 @@ layers:
     description: "Agent-executable workflows"
     path: skills/
   mcp:
-    description: "External tool profiles and boundaries"
+    description: "Provider-neutral MCP discovery, installation, update, and review methods"
     path: mcp/
   inbox:
     description: "Unrefined learning material"
@@ -51,4 +51,8 @@ records:
   - id: deploy-existing-project
     layer: skills
     path: skills/deploy-existing-project/SKILL.md
+    status: active
+  - id: manage-project-mcp
+    layer: skills
+    path: skills/manage-project-mcp/SKILL.md
     status: active

@@ -15,7 +15,7 @@ Use this skill to turn project work into a durable, searchable record that can b
    - a repeatable implementation or integration -> `principles/` or a project lessons file until promoted
    - deployment, VPS, monitoring, rollback, or recovery -> `playbooks/`
    - a failure and its prevention -> `projects/<project-name>/incidents/`
-   - an agent-executable workflow -> `skills/`; an external tool capability -> `mcp/`
+   - an agent-executable workflow -> `skills/`; provider-neutral MCP management learning -> `mcp/`; a concrete MCP selection -> the target project record via `$manage-project-mcp`
    - project-specific facts -> `projects/<project-name>/`
 2. Search existing records before creating a new one. Reuse an existing document when the topic already has an owner.
 3. Write the smallest complete record. State context, decision or procedure, assumptions, verification, and next action. Do not copy transient chat or secrets.

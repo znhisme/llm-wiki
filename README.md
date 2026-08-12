@@ -1,6 +1,6 @@
 # llm-wiki
 
-一个面向项目全生命周期的轻量知识库：把项目开发、架构决策、部署运维和问题复盘沉淀成可以继续学习、复用和执行的知识，并把稳定流程包装成 skill 和 MCP 配置。
+一个面向项目全生命周期的轻量知识库：把项目开发、架构决策、部署运维和问题复盘沉淀成可以继续学习、复用和执行的知识，并把稳定流程包装成 skill；MCP 只沉淀动态查找、安装、更新和验证方法。
 
 ## 为什么这样组织
 
@@ -12,7 +12,7 @@
 2. 新项目从 [项目初始化 playbook](playbooks/project-init.md) 开始。
 3. 项目事实放在 `projects/<project-name>/`。
 4. 领域、架构和一致性总结放在 `principles/`；重复验证的操作步骤放在 `playbooks/`。
-5. 在新机器上运行 `scripts/install-skill.ps1 -All`，再在目标项目运行 `scripts/install-mcp.ps1 -Profile core -ProjectPath <项目路径>`。
+5. 在新机器上运行 `scripts/install-skill.ps1 -All`。项目需要外部能力时，使用 `$manage-project-mcp` 根据当前官方来源动态选择和安装。
 
 ## 目录
 
@@ -22,7 +22,7 @@
 | `projects` | 项目专属事实、决策、经验和链接 |
 | `playbooks` | 已验证的部署、VPS、初始化、回滚和恢复步骤 |
 | `skills` | 可安装到 Codex 的本地 skill |
-| `mcp` | 不含密钥的 MCP 配置 profile 和说明 |
+| `mcp` | MCP 的动态发现、安装、更新、验证和记录方法，不保存具体 MCP |
 | `inbox` | 尚未提炼的学习笔记、临时观察和待整理材料 |
 | `templates` | 统一记录格式 |
 | `scripts` | 安装、检查和新项目初始化脚本 |

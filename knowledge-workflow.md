@@ -9,7 +9,7 @@ The repository separates knowledge by its job and maturity:
 | `projects/` | facts, decisions, and lessons tied to one project | What happened in this project? |
 | `playbooks/` | verified operational procedures | What exact steps should I run? |
 | `skills/` | agent-executable workflows and references | How should Codex carry this out? |
-| `mcp/` | external tools and their safe configuration | Which capability should be connected? |
+| `mcp/` | provider-neutral methods for discovering and managing current external tools | How should I safely find and connect the capability now? |
 
 ## Promotion loop
 
@@ -17,7 +17,7 @@ The repository separates knowledge by its job and maturity:
 2. Extract the reusable idea into `principles/` when it explains a decision or design heuristic.
 3. Extract repeatable commands into `playbooks/` when the procedure has been verified.
 4. Wrap a stable, agent-facing workflow as a `skills/<name>/SKILL.md`.
-5. Add an MCP profile only when an external server provides a capability that cannot be represented as local knowledge.
+5. When an external capability is needed, use `$manage-project-mcp` and the methods under `mcp/` to research and configure a current option in the target project. Do not add a concrete MCP to this repository.
 6. Link the source project and the promoted record in both directions.
 
 Do not promote a one-off opinion too early. A project note can remain a project note until a second use or explicit review confirms it is general.
