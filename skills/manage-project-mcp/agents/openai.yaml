@@ -1,7 +1,0 @@
-interface:
-  display_name: "Manage Project MCP"
-  short_description: "Find, install, update, and document project MCPs"
-  default_prompt: "Use $manage-project-mcp to find and safely install or update the MCP capabilities this project currently needs."
-
-policy:
-  allow_implicit_invocation: false

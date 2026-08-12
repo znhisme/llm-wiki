@@ -8,8 +8,18 @@
 *.kubeconfig
 
 # Local Codex state and generated caches
+.codex/config.toml
 .codex/local/
 .codex/cache/
+.agents/skills/
+.agents/llm-wiki/
+.agents/llm-wiki.json
+skills-lock.json
+.skills-lock.json
+.skills/
+.codebase-memory/
+.codebase-memory-mcp/
+.cache/codebase-memory-mcp/
 node_modules/
 dist/
 build/

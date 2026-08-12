@@ -10,7 +10,7 @@ The repository separates knowledge by its job and maturity:
 | `playbooks/` | verified operational procedures | What exact steps should I run? |
 | `preferences/` | evidence-backed recurring decision tendencies | Which option usually fits, and why? |
 | `skills/` | agent-executable workflows and references | How should Codex carry this out? |
-| `mcp/` | provider-neutral methods for discovering and managing current external tools | How should I safely find and connect the capability now? |
+| `tools/` | reusable records and methods for MCPs, skill collections, plugins, frameworks, and developer tools | Which current tool fits, and how do I install it safely? |
 
 ## Promotion loop
 
@@ -19,7 +19,7 @@ The repository separates knowledge by its job and maturity:
 3. Extract repeatable commands into `playbooks/` when the procedure has been verified.
 4. Wrap a stable, agent-facing workflow as a `skills/<name>/SKILL.md`.
 5. Promote a recurring choice into `preferences/` only after multiple projects or strong evidence support it.
-6. When an external capability is needed, use `$manage-project-mcp` and the methods under `mcp/` to research and configure a current option in the target project. Do not add a concrete MCP to this repository.
+6. When an external capability is needed, use `$manage-project-tools` and the methods under `tools/` to classify, research, install, and configure a current option in the target project. Record concrete reusable tools under the matching `tools/<category>/`; record project-specific adoption under `projects/<project>/tools/`.
 7. Link the source project and the promoted record in both directions.
 
 Use `$contribute-project-knowledge` for external Issue/PR contributions. Ordinary project work and local capture must not publish automatically. Online latest `main` is the default source; cached or plugin-bundled material is an explicit offline fallback only.

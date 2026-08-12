@@ -1,6 +1,6 @@
 {
   "name": "llm-wiki",
-  "version": "0.2.0+codex.20260812222922",
+  "version": "0.2.0+codex.20260812230326",
   "description": "Explicit project workflows backed by current llm-wiki knowledge",
   "author": {
     "name": "znhisme",
@@ -14,13 +14,13 @@
     "skills",
     "deployment",
     "architecture",
-    "mcp"
+    "developer-tools"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "llm-wiki",
     "shortDescription": "Current project knowledge, skills, and decisions",
-    "longDescription": "Explicit workflows for installing project skills, deploying to a VPS, managing MCPs, contributing verified knowledge through Issues or PRs, and making evidence-backed project decisions. No MCP server or hook starts automatically.",
+    "longDescription": "Explicit workflows for installing project skills and tools, deploying to a VPS, contributing verified knowledge through Issues or PRs, and making evidence-backed project decisions. No MCP server or hook starts automatically.",
     "developerName": "znhisme",
     "category": "Productivity",
     "capabilities": [

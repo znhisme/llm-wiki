@@ -5,25 +5,25 @@ This repository is a lightweight project-development knowledge base inspired by 
 ## Before changing files
 
 1. Read `README.md` and `knowledge-workflow.md`.
-2. Search `principles/`, `preferences/`, `projects/`, `playbooks/`, `skills/`, and `mcp/` for an existing record.
+2. Search `principles/`, `preferences/`, `projects/`, `playbooks/`, `skills/`, and `tools/` for an existing record.
 3. Prefer updating the existing owner document over creating a duplicate.
 
 ## When recording knowledge
 
-- Put generalizable thinking in `principles/`, evidence-backed recurring choices in `preferences/`, project facts in `projects/`, repeatable operations in `playbooks/`, executable workflows in `skills/`, and provider-neutral MCP management guidance in `mcp/`.
+- Put generalizable thinking in `principles/`, evidence-backed recurring choices in `preferences/`, project facts in `projects/`, repeatable operations in `playbooks/`, executable workflows in `skills/`, and reusable external tool records/methods in `tools/`.
 - Use the narrowest template under `templates/`.
 - Keep facts, decisions, commands, and assumptions separate.
 - Never commit secrets, tokens, private keys, or production data.
 - Update indexes when adding a record.
 - Mark uncertain content as `draft` and add a verification task.
 
-## When working with MCP
+## When working with project tools
 
-- Use `$manage-project-mcp` before adding, installing, updating, replacing, removing, or troubleshooting an MCP.
-- Also use `$manage-project-mcp` before changing files under `mcp/` or MCP entries in a project's `.codex/config.toml`.
-- Research current official Codex and upstream documentation in the same task. Do not use a remembered or repository-pinned MCP catalog.
-- Keep this repository's `mcp/` directory provider-neutral: no concrete server names, package coordinates, endpoints, profiles, or ready-made configurations.
-- When the MCP workflow or record schema changes, update `skills/manage-project-mcp/` in the same change.
+- Use `$manage-project-tools` before adding, installing, updating, replacing, removing, or troubleshooting an MCP, skill collection, plugin, framework, CLI, or library.
+- Also use `$manage-project-tools` before changing files under `tools/` or related project configuration.
+- Research current official host and upstream documentation in the same task. Do not use remembered commands or stale versions.
+- Keep secrets and machine-specific paths out of reusable catalog records.
+- When the tool workflow or record schema changes, update `skills/manage-project-tools/` in the same change.
 
 ## When adding automation
 

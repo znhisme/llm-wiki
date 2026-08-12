@@ -21,7 +21,7 @@ Distribute llm-wiki as a skill-only Codex plugin plus a cross-platform Node.js C
 - Marketplace authentication is `ON_USE`, but the current skill-only plugin has no authenticated connector or MCP dependency.
 - An invoked workflow synchronizes the latest `main` knowledge by default and reports the commit used.
 - Project skill installation writes only under the explicitly targeted `.agents/` directory.
-- MCP discovery and installation occur only through an explicit `$manage-project-mcp` request and are scoped to the target project where possible.
+- External tool discovery and installation occur only through an explicit `$manage-project-tools` request and are scoped to the target project where possible.
 - Issue and PR creation occur only through an explicit contribution request and reviewed external action.
 
 ## Revisit trigger

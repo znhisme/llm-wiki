@@ -1,10 +1,10 @@
 # llm-wiki
 
-一个面向项目全生命周期的轻量知识库和按需 Codex 插件：把项目开发、架构决策、部署运维和问题复盘沉淀成可以继续学习、复用和执行的知识，并把稳定流程包装成显式调用的 skill；MCP 只沉淀动态查找、安装、更新和验证方法。
+一个面向项目全生命周期的轻量知识库和按需 Codex 插件：把项目开发、架构决策、部署运维和问题复盘沉淀成可以继续学习、复用和执行的知识，并把稳定流程包装成显式调用的 skill；常用 MCP、skill 合集、插件、框架和开发工具统一沉淀为可复查、可安装、可更新的工具记录。
 
 ## 为什么这样组织
 
-这个仓库采用 Karpathy 风格的轻量方案：纯 Markdown、清晰目录、少量模板和脚本。Markdown 是唯一事实源。知识按性质分层：思想原则、项目经验、可执行 playbook、skill、MCP 和待提炼的学习材料各自独立；索引只负责定位，不把不同成熟度的内容混成一类。
+这个仓库采用 Karpathy 风格的轻量方案：纯 Markdown、清晰目录、少量模板和脚本。Markdown 是唯一事实源。知识按性质分层：思想原则、项目经验、可执行 playbook、skill、工具/框架/插件和待提炼的学习材料各自独立；索引只负责定位，不把不同成熟度的内容混成一类。
 
 ## 快速开始
 
@@ -22,7 +22,7 @@
 | `projects` | 项目专属事实、决策、经验和链接 |
 | `playbooks` | 已验证的部署、VPS、初始化、回滚和恢复步骤 |
 | `skills` | 可安装到 Codex 的本地 skill |
-| `mcp` | MCP 的动态发现、安装、更新、验证和记录方法，不保存具体 MCP |
+| `tools` | 常用 MCP、skill 合集、插件、框架、CLI 和辅助开发工具的安装/更新记录与方法 |
 | `preferences` | 基于项目证据形成的偏好和透明决策矩阵 |
 | `plugins/llm-wiki` | 不含 MCP/hook 的按需 Codex 插件包 |
 | `inbox` | 尚未提炼的学习笔记、临时观察和待整理材料 |
@@ -68,7 +68,7 @@ codex plugin add llm-wiki@llm-wiki
 
 - `$manage-project-skills`：获取最新 skill 并安装/更新到项目。
 - `$deploy-project-vps`：检查项目与授权 VPS，部署、验证和回滚。
-- `$manage-project-mcp`：按当前官方来源为项目发现、安装或更新 MCP。
+- `$manage-project-tools`：按当前官方来源分类、发现、安装或更新 MCP、skill 合集、插件、框架和开发工具。
 - `$contribute-project-knowledge`：从项目代码/文档/历史提炼知识，经审核后创建 Issue 或 PR。
 - `$apply-project-preferences`：结合当前项目约束与最新沉淀做透明取舍。
 

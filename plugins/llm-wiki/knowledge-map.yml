@@ -16,9 +16,9 @@ layers:
   preferences:
     description: "Evidence-backed recurring decision tendencies"
     path: preferences/
-  mcp:
-    description: "Provider-neutral MCP discovery, installation, update, and review methods"
-    path: mcp/
+  tools:
+    description: "Reusable MCP, skill collection, plugin, framework, CLI, and development-tool records"
+    path: tools/
   inbox:
     description: "Unrefined learning material"
     path: inbox/
@@ -55,9 +55,21 @@ records:
     layer: skills
     path: skills/bootstrap-project/SKILL.md
     status: active
-  - id: manage-project-mcp
+  - id: manage-project-tools
     layer: skills
-    path: skills/manage-project-mcp/SKILL.md
+    path: skills/manage-project-tools/SKILL.md
+    status: active
+  - id: codebase-memory-mcp
+    layer: tools
+    path: tools/mcp/codebase-memory-mcp.md
+    status: active
+  - id: shadcn-registry-mcp
+    layer: tools
+    path: tools/mcp/shadcn-registry-mcp.md
+    status: active
+  - id: mattpocock-skills
+    layer: tools
+    path: tools/skills/mattpocock-skills.md
     status: active
   - id: manage-project-skills
     layer: skills

@@ -10,13 +10,13 @@ Convert evidence into a small reviewable knowledge contribution. Prefer a GitHub
 ## Workflow
 
 1. Inspect the current project's code, docs, tests, deployment files, relevant Git history, and existing project records. Never include secrets, private hosts, customer data, or unredacted logs.
-2. Locate `.agents/llm-wiki/llm-wiki.mjs` in the target project, otherwise use the plugin's `../../scripts/llm-wiki.mjs`. Run `node <cli> sync --json` and search the returned current `principles/`, `playbooks/`, `preferences/`, `mcp/`, and existing project knowledge before drafting.
+2. Locate `.agents/llm-wiki/llm-wiki.mjs` in the target project, otherwise use the plugin's `../../scripts/llm-wiki.mjs`. Run `node <cli> sync --json` and search the returned current `principles/`, `playbooks/`, `preferences/`, `tools/`, and existing project knowledge before drafting.
 3. Separate:
    - project fact -> keep in the source project;
    - reusable reasoning -> `principles/`;
    - verified procedure -> `playbooks/`;
    - recurring evidence-backed preference -> `preferences/`;
-   - provider-neutral MCP method -> `mcp/` and update `$manage-project-mcp` references;
+   - reusable tool method or record -> `tools/` and update `$manage-project-tools` references;
    - repeatable agent workflow -> `skills/` and validate it.
 4. Write the smallest contribution that states context, evidence, scope, verification, limitations, and revisit trigger. Link the source project only when it is public and safe.
 5. Choose delivery: use an Issue when evidence is incomplete or discussion is needed; use a PR when the Markdown is verified and the user wants a concrete repository change.

@@ -14,7 +14,7 @@ Start with the smallest structure that makes the project understandable, testabl
 3. Read the current `playbooks/project-init.md`, `principles/architecture-decisions.md`, `preferences/`, and relevant principles from the synchronized repository.
 4. Create a project brief from the current `templates/project-brief.md`. Define outcome, non-goals, constraints, and one end-to-end vertical slice.
 5. Name the initial domain and data ownership boundaries. Record important choices in a project `decisions/` folder using the current decision template.
-6. Select only the skills required for the first slice via `$manage-project-skills`. If an external capability is missing, invoke `$manage-project-mcp`; do not use a pinned MCP catalog.
+6. Select only the skills required for the first slice via `$manage-project-skills`. If an external capability is missing, invoke `$manage-project-tools`; classify it before installing and re-check its current source.
 7. Create one reproducible local command, one smoke test, and a deployment/rollback outline.
 8. Record project-specific facts under the project's own repository and link reusable principles rather than copying them.
 

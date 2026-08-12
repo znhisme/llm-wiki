@@ -7,4 +7,4 @@
 - One architectural decision is recorded where needed.
 - One end-to-end test or smoke test proves the vertical slice.
 - Deployment and rollback assumptions are written down.
-- Only necessary skills are installed; any MCP was researched through `$manage-project-mcp`, scoped narrowly, verified, and recorded in the target project.
+- Only necessary tools are installed; each external capability was classified, researched through `$manage-project-tools`, scoped narrowly, verified, and recorded in the target project.

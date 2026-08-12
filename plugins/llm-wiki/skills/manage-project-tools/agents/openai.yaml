@@ -1,0 +1,7 @@
+interface:
+  display_name: "Manage Project Tools"
+  short_description: "Find, install, update, and document project tools"
+  default_prompt: "Use $manage-project-tools to find and safely install or update the project-development tools this project currently needs."
+
+policy:
+  allow_implicit_invocation: false

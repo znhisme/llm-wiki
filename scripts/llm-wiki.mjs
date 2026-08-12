@@ -252,7 +252,11 @@ function pluginSync() {
   if (!existsSync(join(pluginRoot, ".codex-plugin", "plugin.json"))) {
     fail("Plugin scaffold not found. Run this command from the llm-wiki authoring repository.");
   }
-  const mappings = ["playbooks", "principles", "preferences", "mcp", "templates"];
+  const mappings = ["playbooks", "principles", "preferences", "tools", "templates"];
+  for (const legacy of ["mcp"]) {
+    const legacyPath = join(pluginRoot, legacy);
+    if (existsSync(legacyPath)) safeRemove(pluginRoot, legacyPath);
+  }
   for (const name of mappings) {
     copyTree(join(authoringRoot, name), join(pluginRoot, name), pluginRoot);
   }
@@ -370,16 +374,8 @@ function validateRepository() {
     if (!/allow_implicit_invocation:\s+false/.test(metadata)) fail(`Skill must require explicit invocation: ${name}`);
   }
 
-  const mcpFiles = collectFiles(join(authoringRoot, "mcp"), () => true);
-  for (const path of mcpFiles) if (!path.endsWith(".md")) fail(`mcp/ may contain documentation only: ${path}`);
-
-  for (const method of ["discovery.md", "installation.md", "updates.md", "record-template.md"]) {
-    assertEqualFiles(
-      join(authoringRoot, "mcp", method),
-      join(authoringRoot, "skills", "manage-project-mcp", "references", method),
-      `MCP method ${method}`,
-    );
-  }
+  const toolFiles = collectFiles(join(authoringRoot, "tools"), () => true);
+  for (const path of toolFiles) if (!path.endsWith(".md")) fail(`tools/ may contain documentation only: ${path}`);
 
   const plugin = JSON.parse(readFileSync(join(authoringRoot, "plugins", "llm-wiki", ".codex-plugin", "plugin.json"), "utf8"));
   if (plugin.version.split("+")[0] !== packageMetadata.version) {
@@ -416,14 +412,23 @@ function validateRepository() {
     }
   }
   assertEqualFiles(join(authoringRoot, "scripts", "llm-wiki.mjs"), join(authoringRoot, "plugins", "llm-wiki", "scripts", "llm-wiki.mjs"), "plugin CLI");
-  for (const name of ["playbooks", "principles", "preferences", "mcp", "templates"]) {
+  for (const name of ["playbooks", "principles", "preferences", "tools", "templates"]) {
     assertEqualTree(join(authoringRoot, name), join(authoringRoot, "plugins", "llm-wiki", name), `plugin ${name}`);
   }
   for (const name of ["knowledge-map.yml", "knowledge-workflow.md", "LICENSE"]) {
     assertEqualFiles(join(authoringRoot, name), join(authoringRoot, "plugins", "llm-wiki", name), `plugin ${name}`);
   }
 
-  const markdown = collectFiles(authoringRoot, (path) => path.endsWith(".md") && !path.includes(`${sep}plugins${sep}llm-wiki${sep}`));
+  const ignoredKnowledgeRoots = [
+    join(authoringRoot, ".agents", "skills"),
+    join(authoringRoot, ".agents", "llm-wiki"),
+    join(authoringRoot, ".codex"),
+  ];
+  const markdown = collectFiles(authoringRoot, (path) =>
+    path.endsWith(".md") &&
+    !path.includes(`${sep}plugins${sep}llm-wiki${sep}`) &&
+    !ignoredKnowledgeRoots.some((root) => isInside(root, path)),
+  );
   const linkPattern = /\[[^\]]+\]\(([^)]+)\)/g;
   for (const path of markdown) {
     const content = readFileSync(path, "utf8");
