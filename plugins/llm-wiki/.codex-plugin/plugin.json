@@ -1,0 +1,29 @@
+{
+  "name": "llm-wiki",
+  "version": "0.2.0",
+  "description": "Explicit project workflows backed by current llm-wiki knowledge",
+  "author": {
+    "name": "lihuahua2336",
+    "email": "lihuahua2336@gmail.com",
+    "url": "https://github.com/lihuahua2336"
+  },
+  "homepage": "https://github.com/lihuahua2336/llm-wiki",
+  "repository": "https://github.com/lihuahua2336/llm-wiki",
+  "license": "MIT",
+  "keywords": ["project-knowledge", "skills", "deployment", "architecture", "mcp"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "llm-wiki",
+    "shortDescription": "Current project knowledge, skills, and decisions",
+    "longDescription": "Explicit workflows for installing project skills, deploying to a VPS, managing MCPs, contributing verified knowledge through Issues or PRs, and making evidence-backed project decisions. No MCP server or hook starts automatically.",
+    "developerName": "lihuahua2336",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/lihuahua2336/llm-wiki",
+    "defaultPrompt": [
+      "Install the latest relevant llm-wiki skill in this project.",
+      "Compare these options using current project preferences.",
+      "Extract a verified lesson and prepare an llm-wiki PR."
+    ]
+  }
+}

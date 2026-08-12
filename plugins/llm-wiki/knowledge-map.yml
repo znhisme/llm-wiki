@@ -1,0 +1,77 @@
+version: 1
+purpose: "Index of reusable project-development knowledge"
+layers:
+  principles:
+    description: "Distilled domain and architecture thinking"
+    path: principles/
+  projects:
+    description: "Project-specific facts, decisions, and lessons"
+    path: projects/
+  playbooks:
+    description: "Verified operational procedures"
+    path: playbooks/
+  skills:
+    description: "Agent-executable workflows"
+    path: skills/
+  preferences:
+    description: "Evidence-backed recurring decision tendencies"
+    path: preferences/
+  mcp:
+    description: "Provider-neutral MCP discovery, installation, update, and review methods"
+    path: mcp/
+  inbox:
+    description: "Unrefined learning material"
+    path: inbox/
+records:
+  - id: domain-consistency
+    layer: principles
+    path: principles/domain-consistency.md
+    status: active
+  - id: architecture-decisions
+    layer: principles
+    path: principles/architecture-decisions.md
+    status: active
+  - id: distribution-architecture
+    layer: principles
+    path: principles/distribution-architecture.md
+    status: active
+  - id: project-init
+    layer: playbooks
+    path: playbooks/project-init.md
+    status: active
+  - id: vps-bootstrap
+    layer: playbooks
+    path: playbooks/vps-bootstrap.md
+    status: draft
+  - id: deployment
+    layer: playbooks
+    path: playbooks/deployment.md
+    status: draft
+  - id: capture-project-knowledge
+    layer: skills
+    path: skills/capture-project-knowledge/SKILL.md
+    status: active
+  - id: bootstrap-project
+    layer: skills
+    path: skills/bootstrap-project/SKILL.md
+    status: active
+  - id: manage-project-mcp
+    layer: skills
+    path: skills/manage-project-mcp/SKILL.md
+    status: active
+  - id: manage-project-skills
+    layer: skills
+    path: skills/manage-project-skills/SKILL.md
+    status: active
+  - id: deploy-project-vps
+    layer: skills
+    path: skills/deploy-project-vps/SKILL.md
+    status: active
+  - id: contribute-project-knowledge
+    layer: skills
+    path: skills/contribute-project-knowledge/SKILL.md
+    status: active
+  - id: apply-project-preferences
+    layer: skills
+    path: skills/apply-project-preferences/SKILL.md
+    status: active

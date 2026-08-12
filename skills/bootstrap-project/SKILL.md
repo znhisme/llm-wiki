@@ -1,6 +1,6 @@
 ---
 name: bootstrap-project
-description: Initialize a new software project using this repository's reusable principles, project template, playbooks, and skills. Use when creating a repository, turning an idea into a first vertical slice, selecting initial architecture boundaries, or preparing a new project for development and deployment. Invoke the MCP management workflow when the new project has a concrete external capability gap.
+description: Initialize a new software project using the latest llm-wiki principles, project template, playbooks, preferences, and explicitly selected skills. Use only when the user explicitly asks to bootstrap a project or invokes `$bootstrap-project`; plugin installation alone must never create or modify a project.
 ---
 
 # Bootstrap Project
@@ -9,13 +9,14 @@ Start with the smallest structure that makes the project understandable, testabl
 
 ## Workflow
 
-1. Read the target repository before choosing a stack or architecture.
-2. Read `../../playbooks/project-init.md`, `../../principles/architecture-decisions.md`, and any relevant topic under `../../principles/`.
-3. Create a project brief from `../../templates/project-brief.md`. Define outcome, non-goals, constraints, and one end-to-end vertical slice.
-4. Name the initial domain and data ownership boundaries. Record important choices in a project `decisions/` folder using `../../templates/decision.md`.
-5. Select only the skills required for the first slice. If an external capability is missing, invoke `$manage-project-mcp` to research the current options and install the narrowest suitable MCP in the target project. Do not use a pinned profile or install an extended toolset preemptively.
-6. Create one reproducible local command, one smoke test, and a deployment/rollback outline.
-7. Record project-specific facts under `../../projects/<project-name>/` and link reusable principles rather than copying them.
+1. Locate `.agents/llm-wiki/llm-wiki.mjs` in the target project, otherwise use the plugin's `../../scripts/llm-wiki.mjs`. Run `node <cli> sync --json` unless offline mode is explicit. Use the returned repository path and commit for all knowledge reads.
+2. Read the target repository before choosing a stack or architecture.
+3. Read the current `playbooks/project-init.md`, `principles/architecture-decisions.md`, `preferences/`, and relevant principles from the synchronized repository.
+4. Create a project brief from the current `templates/project-brief.md`. Define outcome, non-goals, constraints, and one end-to-end vertical slice.
+5. Name the initial domain and data ownership boundaries. Record important choices in a project `decisions/` folder using the current decision template.
+6. Select only the skills required for the first slice via `$manage-project-skills`. If an external capability is missing, invoke `$manage-project-mcp`; do not use a pinned MCP catalog.
+7. Create one reproducible local command, one smoke test, and a deployment/rollback outline.
+8. Record project-specific facts under the project's own repository and link reusable principles rather than copying them.
 
 ## Completion Criteria
 

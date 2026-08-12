@@ -1,0 +1,49 @@
+name: Knowledge contribution
+description: Propose a reusable project lesson that is not ready for a pull request
+title: "knowledge: "
+labels:
+  - knowledge
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Describe the project situation without secrets, private infrastructure, or customer data.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link public code, tests, measurements, incidents, or documentation that support the lesson.
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Proposed knowledge layer
+      options:
+        - principles
+        - preferences
+        - playbooks
+        - mcp method
+        - skill
+        - project example
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed lesson
+      description: State the reusable claim, its scope, limitations, and revisit trigger.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety review
+      options:
+        - label: I removed secrets, private hosts, personal data, proprietary logs, and customer information.
+          required: true
+        - label: I distinguished project-specific facts from reusable guidance.
+          required: true

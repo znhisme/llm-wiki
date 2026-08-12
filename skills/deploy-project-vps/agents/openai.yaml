@@ -1,0 +1,7 @@
+interface:
+  display_name: "Deploy Project To VPS"
+  short_description: "Deploy and verify a project on a VPS safely"
+  default_prompt: "Use $deploy-project-vps to inspect this project and deploy it to the authorized VPS with verification and rollback."
+
+policy:
+  allow_implicit_invocation: false

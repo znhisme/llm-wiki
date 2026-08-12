@@ -1,4 +1,0 @@
-interface:
-  display_name: "Deploy Existing Project"
-  short_description: "Reconstruct and verify an existing deployment"
-  default_prompt: "Use $deploy-existing-project to build a verified deployment and rollback plan for this repository."

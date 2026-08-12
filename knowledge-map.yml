@@ -13,6 +13,9 @@ layers:
   skills:
     description: "Agent-executable workflows"
     path: skills/
+  preferences:
+    description: "Evidence-backed recurring decision tendencies"
+    path: preferences/
   mcp:
     description: "Provider-neutral MCP discovery, installation, update, and review methods"
     path: mcp/
@@ -27,6 +30,10 @@ records:
   - id: architecture-decisions
     layer: principles
     path: principles/architecture-decisions.md
+    status: active
+  - id: distribution-architecture
+    layer: principles
+    path: principles/distribution-architecture.md
     status: active
   - id: project-init
     layer: playbooks
@@ -48,11 +55,23 @@ records:
     layer: skills
     path: skills/bootstrap-project/SKILL.md
     status: active
-  - id: deploy-existing-project
-    layer: skills
-    path: skills/deploy-existing-project/SKILL.md
-    status: active
   - id: manage-project-mcp
     layer: skills
     path: skills/manage-project-mcp/SKILL.md
+    status: active
+  - id: manage-project-skills
+    layer: skills
+    path: skills/manage-project-skills/SKILL.md
+    status: active
+  - id: deploy-project-vps
+    layer: skills
+    path: skills/deploy-project-vps/SKILL.md
+    status: active
+  - id: contribute-project-knowledge
+    layer: skills
+    path: skills/contribute-project-knowledge/SKILL.md
+    status: active
+  - id: apply-project-preferences
+    layer: skills
+    path: skills/apply-project-preferences/SKILL.md
     status: active

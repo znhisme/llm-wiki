@@ -1,0 +1,7 @@
+interface:
+  display_name: "Manage Project Skills"
+  short_description: "Install and update current skills in a project"
+  default_prompt: "Use $manage-project-skills to install or update the latest relevant llm-wiki skills in this project."
+
+policy:
+  allow_implicit_invocation: false
