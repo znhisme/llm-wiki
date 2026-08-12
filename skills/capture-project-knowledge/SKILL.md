@@ -1,0 +1,38 @@
+---
+name: capture-project-knowledge
+description: Capture project development, architecture, deployment, operations, and delivery knowledge into this repository's durable Markdown records. Use when starting a project, making a significant technical decision, discovering a reusable implementation pattern, deploying or recovering a service, or turning a solved problem into a repeatable playbook.
+---
+
+# Capture Project Knowledge
+
+Use this skill to turn project work into a durable, searchable record that can be reused by a future project or agent.
+
+## Workflow
+
+1. Identify the knowledge type before writing:
+   - project intent, scope, and constraints -> `templates/project-brief.md`, then `projects/<project-name>/`
+   - a generalizable technical choice -> `principles/`; a project-specific choice -> `projects/<project-name>/decisions/`
+   - a repeatable implementation or integration -> `principles/` or a project lessons file until promoted
+   - deployment, VPS, monitoring, rollback, or recovery -> `playbooks/`
+   - a failure and its prevention -> `projects/<project-name>/incidents/`
+   - an agent-executable workflow -> `skills/`; an external tool capability -> `mcp/`
+   - project-specific facts -> `projects/<project-name>/`
+2. Search existing records before creating a new one. Reuse an existing document when the topic already has an owner.
+3. Write the smallest complete record. State context, decision or procedure, assumptions, verification, and next action. Do not copy transient chat or secrets.
+4. Link the new record from the nearest index (`README.md`, a topic index, or the project README).
+5. Update `knowledge-map.yml` only when adding a new topic, project, tool, or relationship.
+6. Verify commands, paths, and environment variables. Mark unverified claims as `TODO` or `Assumption`.
+
+## Decision Rules
+
+- Prefer a short decision record over a long narrative.
+- Keep provider-specific instructions in a playbook and reusable reasoning in `principles/`.
+- Put credentials, private hostnames, personal data, and production logs in ignored local files, never in this repository.
+- Record the chosen option and rejected alternatives when the decision may be revisited.
+- Add an explicit validation step to every operational procedure.
+
+## References
+
+- Taxonomy and lifecycle: `references/knowledge-taxonomy.md`
+- Record quality checklist: `references/record-quality.md`
+- Repository workflow: `../../knowledge-workflow.md`

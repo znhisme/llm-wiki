@@ -1,0 +1,7 @@
+# Extended profile intentionally contains examples only.
+# Add a server to this file after reviewing its permissions and credential flow.
+#
+# [mcp_servers.github]
+# url = "https://api.githubcopilot.com/mcp/"
+# bearer_token_env_var = "GITHUB_TOKEN"
+# default_tools_approval_mode = "prompt"

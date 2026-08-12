@@ -1,0 +1,54 @@
+version: 1
+purpose: "Index of reusable project-development knowledge"
+layers:
+  principles:
+    description: "Distilled domain and architecture thinking"
+    path: principles/
+  projects:
+    description: "Project-specific facts, decisions, and lessons"
+    path: projects/
+  playbooks:
+    description: "Verified operational procedures"
+    path: playbooks/
+  skills:
+    description: "Agent-executable workflows"
+    path: skills/
+  mcp:
+    description: "External tool profiles and boundaries"
+    path: mcp/
+  inbox:
+    description: "Unrefined learning material"
+    path: inbox/
+records:
+  - id: domain-consistency
+    layer: principles
+    path: principles/domain-consistency.md
+    status: active
+  - id: architecture-decisions
+    layer: principles
+    path: principles/architecture-decisions.md
+    status: active
+  - id: project-init
+    layer: playbooks
+    path: playbooks/project-init.md
+    status: active
+  - id: vps-bootstrap
+    layer: playbooks
+    path: playbooks/vps-bootstrap.md
+    status: draft
+  - id: deployment
+    layer: playbooks
+    path: playbooks/deployment.md
+    status: draft
+  - id: capture-project-knowledge
+    layer: skills
+    path: skills/capture-project-knowledge/SKILL.md
+    status: active
+  - id: bootstrap-project
+    layer: skills
+    path: skills/bootstrap-project/SKILL.md
+    status: active
+  - id: deploy-existing-project
+    layer: skills
+    path: skills/deploy-existing-project/SKILL.md
+    status: active
