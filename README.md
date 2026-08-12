@@ -51,7 +51,7 @@ node scripts/llm-wiki.mjs validate
 通过 Codex CLI 安装公开 marketplace 和插件：
 
 ```text
-codex plugin marketplace add lihuahua2336/llm-wiki
+codex plugin marketplace add znhisme/llm-wiki
 codex plugin add llm-wiki@llm-wiki
 ```
 

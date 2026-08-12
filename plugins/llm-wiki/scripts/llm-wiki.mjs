@@ -16,7 +16,7 @@ import { homedir, platform } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SOURCE_REPOSITORY = "https://github.com/lihuahua2336/llm-wiki.git";
+const SOURCE_REPOSITORY = "https://github.com/znhisme/llm-wiki.git";
 const DEFAULT_REF = "main";
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const authoringRoot = resolve(scriptDir, "..");
@@ -130,7 +130,7 @@ function syncLatest({ ref = DEFAULT_REF, offline = false } = {}) {
   } else {
     const origin = run("git", ["-C", repository, "remote", "get-url", "origin"], { capture: true });
     const normalizedOrigin = origin.replace(/\\/g, "/").replace(/\.git$/, "").toLowerCase();
-    if (!["https://github.com/lihuahua2336/llm-wiki", "git@github.com:lihuahua2336/llm-wiki"].includes(normalizedOrigin)) {
+    if (!["https://github.com/znhisme/llm-wiki", "git@github.com:znhisme/llm-wiki"].includes(normalizedOrigin)) {
       fail(`Unexpected cache origin: ${origin}`);
     }
     if (!offline) {
@@ -382,7 +382,15 @@ function validateRepository() {
   }
 
   const plugin = JSON.parse(readFileSync(join(authoringRoot, "plugins", "llm-wiki", ".codex-plugin", "plugin.json"), "utf8"));
-  if (plugin.version !== packageMetadata.version) fail("Plugin and package versions must match.");
+  if (plugin.version.split("+")[0] !== packageMetadata.version) {
+    fail("Plugin and package base versions must match.");
+  }
+  if (plugin.repository !== "https://github.com/znhisme/llm-wiki" || plugin.homepage !== "https://github.com/znhisme/llm-wiki") {
+    fail("Plugin publication URLs must point at znhisme/llm-wiki.");
+  }
+  if (plugin.author?.name !== "znhisme" || plugin.interface?.developerName !== "znhisme") {
+    fail("Plugin publisher identity must be znhisme.");
+  }
   for (const forbidden of ["mcpServers", "apps", "hooks"]) {
     if (Object.hasOwn(plugin, forbidden)) fail(`Skill-only plugin must not declare ${forbidden}`);
   }
