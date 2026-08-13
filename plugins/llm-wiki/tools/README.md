@@ -11,4 +11,4 @@ Each concrete record must point to current authoritative sources and explain ins
 - [Plugins](plugins/README.md): packaged agent extensions and marketplaces.
 - [Frameworks](frameworks/README.md): development frameworks, CLIs, libraries, and supporting tools.
 
-Use `$manage-project-tools` to select, install, update, remove, or document an item in this catalog. Record project-specific scope, configuration, and verification under `projects/<project>/tools/` when a project adopts an item.
+Use `$install-project-tools` with the exact tool name to install or update an item already documented in this catalog. If no concrete record matches, the skill returns unsupported instead of improvising an installation. Record project-specific scope, configuration, and verification under `projects/<project>/tools/` when a project adopts an item.

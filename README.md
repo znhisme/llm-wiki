@@ -1,10 +1,10 @@
 # llm-wiki
 
-一个面向项目全生命周期的轻量知识库和按需 Codex 插件：把项目开发、架构决策、部署运维和问题复盘沉淀成可以继续学习、复用和执行的知识，并把稳定流程包装成显式调用的 skill；常用 MCP、skill 合集、插件、框架和开发工具统一沉淀为可复查、可安装、可更新的工具记录。
+一个面向项目全生命周期的轻量知识库和按需 Codex 插件：把项目开发、架构决策、部署运维和问题复盘沉淀成可以继续学习、复用和执行的知识。插件只提供“从现有目录安装工具”和“从项目提取经验”两个显式入口；其他内容保持为 Markdown、playbook、模板或脚本。
 
 ## 为什么这样组织
 
-这个仓库采用 Karpathy 风格的轻量方案：纯 Markdown、清晰目录、少量模板和脚本。Markdown 是唯一事实源。知识按性质分层：思想原则、项目经验、可执行 playbook、skill、工具/框架/插件和待提炼的学习材料各自独立；索引只负责定位，不把不同成熟度的内容混成一类。
+这个仓库采用 Karpathy 风格的轻量方案：纯 Markdown、清晰目录、少量模板和脚本。Markdown 是唯一事实源。知识按性质分层，Skill 只承担需要用户明确触发的入口，不把每份部署、架构或项目经验文档都包装成 Skill。
 
 ## 快速开始
 
@@ -12,7 +12,7 @@
 2. 新项目从 [项目初始化 playbook](playbooks/project-init.md) 开始。
 3. 项目事实放在 `projects/<project-name>/`。
 4. 领域、架构和一致性总结放在 `principles/`；重复验证的操作步骤放在 `playbooks/`。
-5. 安装插件，或使用 `node scripts/llm-wiki.mjs skill install <skill> --project <项目路径>` 安装项目级 skill。命令默认从 GitHub `main` 获取最新版本。
+5. 安装插件后，在目标项目中明确调用 `$install-project-tools` 或 `$extract-project-experience`。两者默认从 GitHub `main` 获取最新知识。
 
 ## 目录
 
@@ -21,7 +21,7 @@
 | `principles` | 领域设计、架构决策、一致性等可迁移思想 |
 | `projects` | 项目专属事实、决策、经验和链接 |
 | `playbooks` | 已验证的部署、VPS、初始化、回滚和恢复步骤 |
-| `skills` | 可安装到 Codex 的本地 skill |
+| `skills` | 仅包含工具安装和项目经验提取两个显式入口 |
 | `tools` | 常用 MCP、skill 合集、插件、框架、CLI 和辅助开发工具的安装/更新记录与方法 |
 | `preferences` | 基于项目证据形成的偏好和透明决策矩阵 |
 | `plugins/llm-wiki` | 不含 MCP/hook 的按需 Codex 插件包 |
@@ -36,8 +36,8 @@
 ```text
 node scripts/llm-wiki.mjs sync
 node scripts/llm-wiki.mjs skill list
-node scripts/llm-wiki.mjs skill install deploy-project-vps --project <path>
-node scripts/llm-wiki.mjs skill update deploy-project-vps --project <path>
+node scripts/llm-wiki.mjs skill install install-project-tools --project <path>
+node scripts/llm-wiki.mjs skill install extract-project-experience --project <path>
 node scripts/llm-wiki.mjs project init my-project --path <path>
 node scripts/llm-wiki.mjs validate
 ```
@@ -46,7 +46,7 @@ node scripts/llm-wiki.mjs validate
 
 ## 按需插件
 
-仓库通过 `.agents/plugins/marketplace.json` 提供 `llm-wiki` 插件。插件只打包 skill 和 CLI，不包含 `.mcp.json`、connector、hook 或启动任务；所有 skill 都通过 `allow_implicit_invocation: false` 禁用隐式调用。安装插件只会让功能可被选择，不会自动读取项目、连接 VPS、安装 MCP 或创建 Issue/PR。marketplace 的 `authentication: ON_USE` 仅表示若未来能力需要认证则延迟到使用时；当前 skill-only 插件本身不需要认证。
+仓库通过 `.agents/plugins/marketplace.json` 提供 `llm-wiki` 插件。插件只暴露两个 Skill，并打包它们需要读取的知识与 CLI；不包含 `.mcp.json`、connector、hook 或启动任务。两个 Skill 都禁止隐式调用。安装插件本身不会读取项目、安装工具、提取经验或创建 Issue/PR。
 
 通过 Codex CLI 安装公开 marketplace 和插件：
 
@@ -66,11 +66,8 @@ codex plugin add llm-wiki@llm-wiki
 
 主要显式入口：
 
-- `$manage-project-skills`：获取最新 skill 并安装/更新到项目。
-- `$deploy-project-vps`：检查项目与授权 VPS，部署、验证和回滚。
-- `$manage-project-tools`：按当前官方来源分类、发现、安装或更新 MCP、skill 合集、插件、框架和开发工具。
-- `$contribute-project-knowledge`：从项目代码/文档/历史提炼知识，经审核后创建 Issue 或 PR。
-- `$apply-project-preferences`：结合当前项目约束与最新沉淀做透明取舍。
+- `$install-project-tools`：只从 `tools/` 中已有的具体记录安装或更新命名工具；找不到记录就返回不支持。
+- `$extract-project-experience`：结合代码、历史和 Matt Pocock Skills 的路由与决策流程整理项目经验；人工审核后再单独选择是否提交 Issue/PR。
 
 ## 安全边界
 

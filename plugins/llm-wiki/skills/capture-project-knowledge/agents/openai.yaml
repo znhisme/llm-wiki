@@ -1,7 +1,0 @@
-interface:
-  display_name: "Capture Project Knowledge"
-  short_description: "Distill project work into reusable knowledge"
-  default_prompt: "Use $capture-project-knowledge to capture this work in the right knowledge layer."
-
-policy:
-  allow_implicit_invocation: false

@@ -1,7 +1,0 @@
-interface:
-  display_name: "Bootstrap Project"
-  short_description: "Start a project from reusable knowledge"
-  default_prompt: "Use $bootstrap-project to initialize this project with the right decisions and skills, invoking $manage-project-tools only for a concrete capability gap."
-
-policy:
-  allow_implicit_invocation: false

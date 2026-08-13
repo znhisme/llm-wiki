@@ -47,17 +47,9 @@ records:
     layer: playbooks
     path: playbooks/deployment.md
     status: draft
-  - id: capture-project-knowledge
+  - id: install-project-tools
     layer: skills
-    path: skills/capture-project-knowledge/SKILL.md
-    status: active
-  - id: bootstrap-project
-    layer: skills
-    path: skills/bootstrap-project/SKILL.md
-    status: active
-  - id: manage-project-tools
-    layer: skills
-    path: skills/manage-project-tools/SKILL.md
+    path: skills/install-project-tools/SKILL.md
     status: active
   - id: codebase-memory-mcp
     layer: tools
@@ -71,19 +63,7 @@ records:
     layer: tools
     path: tools/skills/mattpocock-skills.md
     status: active
-  - id: manage-project-skills
+  - id: extract-project-experience
     layer: skills
-    path: skills/manage-project-skills/SKILL.md
-    status: active
-  - id: deploy-project-vps
-    layer: skills
-    path: skills/deploy-project-vps/SKILL.md
-    status: active
-  - id: contribute-project-knowledge
-    layer: skills
-    path: skills/contribute-project-knowledge/SKILL.md
-    status: active
-  - id: apply-project-preferences
-    layer: skills
-    path: skills/apply-project-preferences/SKILL.md
+    path: skills/extract-project-experience/SKILL.md
     status: active

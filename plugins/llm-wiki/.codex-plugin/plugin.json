@@ -1,7 +1,7 @@
 {
   "name": "llm-wiki",
-  "version": "0.2.0+codex.20260812230326",
-  "description": "Explicit project workflows backed by current llm-wiki knowledge",
+  "version": "0.2.0+codex.20260813025527",
+  "description": "Install cataloged tools and extract reviewed project experience",
   "author": {
     "name": "znhisme",
     "url": "https://github.com/znhisme"
@@ -19,8 +19,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "llm-wiki",
-    "shortDescription": "Current project knowledge, skills, and decisions",
-    "longDescription": "Explicit workflows for installing project skills and tools, deploying to a VPS, contributing verified knowledge through Issues or PRs, and making evidence-backed project decisions. No MCP server or hook starts automatically.",
+    "shortDescription": "Install tools and extract reviewed project experience",
+    "longDescription": "Two explicit workflows backed by the llm-wiki knowledge base: install a named tool from an existing catalog record, or extract project experience with Matt Pocock workflows and human review. No tool, MCP server, hook, Issue, or PR starts automatically.",
     "developerName": "znhisme",
     "category": "Productivity",
     "capabilities": [
@@ -29,9 +29,8 @@
     ],
     "websiteURL": "https://github.com/znhisme/llm-wiki",
     "defaultPrompt": [
-      "Install the latest relevant llm-wiki skill in this project.",
-      "Compare these options using current project preferences.",
-      "Extract a verified lesson and prepare an llm-wiki PR."
+      "Install shadcn MCP from the llm-wiki tools catalog.",
+      "Extract reviewed development experience from this project."
     ]
   }
 }

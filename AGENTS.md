@@ -17,13 +17,20 @@ This repository is a lightweight project-development knowledge base inspired by 
 - Update indexes when adding a record.
 - Mark uncertain content as `draft` and add a verification task.
 
-## When working with project tools
+## When installing project tools
 
-- Use `$manage-project-tools` before adding, installing, updating, replacing, removing, or troubleshooting an MCP, skill collection, plugin, framework, CLI, or library.
-- Also use `$manage-project-tools` before changing files under `tools/` or related project configuration.
-- Research current official host and upstream documentation in the same task. Do not use remembered commands or stale versions.
+- Use `$install-project-tools` only after an explicit user invocation and only for a concrete record already present under `tools/`.
+- Return unsupported when no concrete record matches. Do not discover or install an undocumented alternative during an installation request.
+- Re-check the record's official sources and commands in the same task. Stop when the record is stale or incomplete.
 - Keep secrets and machine-specific paths out of reusable catalog records.
-- When the tool workflow or record schema changes, update `skills/manage-project-tools/` in the same change.
+- When the tool installation contract changes, update `skills/install-project-tools/` in the same change.
+
+## When extracting project experience
+
+- Use `$extract-project-experience` only after an explicit user invocation.
+- Treat the installed Matt Pocock `ask-matt` document as the routing source. Install Matt Pocock Skills from its existing tool record and complete its project setup when missing.
+- Require human review of the organized experience draft before choosing whether to keep it local, prepare an Issue, or prepare a PR.
+- Require separate explicit authorization immediately before publishing an Issue or PR.
 
 ## When adding automation
 
@@ -35,7 +42,7 @@ This repository is a lightweight project-development knowledge base inspired by 
 
 ## Plugin boundary
 
-- Keep `plugins/llm-wiki` skill-only: no bundled MCP server, app, connector, lifecycle hook, or startup command.
+- Keep `plugins/llm-wiki` limited to the two explicit skills `install-project-tools` and `extract-project-experience`; knowledge, playbooks, templates, and scripts remain resources rather than skills.
 - Keep every bundled skill's `policy.allow_implicit_invocation` set to `false`.
 - Use `node scripts/llm-wiki.mjs plugin sync` after changing root skills or bundled knowledge, then validate exact parity.
 - Fetch current GitHub `main` knowledge by default at invocation time; use plugin-bundled knowledge only as an explicit offline fallback.

@@ -31,16 +31,20 @@ run(["project", "init", "smoke-project", "--path", initialized, "--offline", "--
 assert(existsSync(join(initialized, "README.md")), "project init did not create README.md");
 
 run(["project", "init", "skill-target", "--path", project, "--offline", "--json"]);
-run(["skill", "install", "deploy-project-vps", "--project", project, "--offline", "--json"]);
-assert(existsSync(join(project, ".agents", "skills", "deploy-project-vps", "SKILL.md")), "skill install failed");
+run(["skill", "install", "install-project-tools", "extract-project-experience", "--project", project, "--offline", "--json"]);
+assert(existsSync(join(project, ".agents", "skills", "install-project-tools", "SKILL.md")), "tool installer skill install failed");
+assert(existsSync(join(project, ".agents", "skills", "extract-project-experience", "SKILL.md")), "experience skill install failed");
 assert(existsSync(join(project, ".agents", "llm-wiki", "llm-wiki.mjs")), "project CLI was not installed");
 
-run(["skill", "update", "deploy-project-vps", "--project", project, "--offline", "--json"]);
+run(["skill", "update", "install-project-tools", "extract-project-experience", "--project", project, "--offline", "--json"]);
 const installedState = JSON.parse(readFileSync(join(project, ".agents", "llm-wiki.json"), "utf8"));
-assert(installedState.skills.includes("deploy-project-vps"), "installed skill is missing from state");
+assert(installedState.skills.length === 2, "unexpected skill count in state");
+assert(installedState.skills.includes("install-project-tools"), "tool installer is missing from state");
+assert(installedState.skills.includes("extract-project-experience"), "experience skill is missing from state");
 
-run(["skill", "remove", "deploy-project-vps", "--project", project, "--json"]);
-assert(!existsSync(join(project, ".agents", "skills", "deploy-project-vps")), "skill remove failed");
+run(["skill", "remove", "install-project-tools", "extract-project-experience", "--project", project, "--json"]);
+assert(!existsSync(join(project, ".agents", "skills", "install-project-tools")), "tool installer remove failed");
+assert(!existsSync(join(project, ".agents", "skills", "extract-project-experience")), "experience skill remove failed");
 const removedState = JSON.parse(readFileSync(join(project, ".agents", "llm-wiki.json"), "utf8"));
 assert(removedState.skills.length === 0, "removed skill remains in state");
 

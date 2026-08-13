@@ -1,0 +1,7 @@
+interface:
+  display_name: "Install Project Tools"
+  short_description: "Install a tool from the reviewed llm-wiki catalog"
+  default_prompt: "Use $install-project-tools to install the named tool from an existing tools record into this project."
+
+policy:
+  allow_implicit_invocation: false

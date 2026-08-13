@@ -363,6 +363,10 @@ function validateRepository() {
   if (platformScripts.length > 0) fail(`Platform-specific script entrypoints are not allowed: ${platformScripts.join(", ")}`);
 
   const skills = skillNames(authoringRoot);
+  const expectedSkills = ["extract-project-experience", "install-project-tools"];
+  if (JSON.stringify(skills) !== JSON.stringify(expectedSkills)) {
+    fail(`Plugin must publish exactly these explicit skills: ${expectedSkills.join(", ")}`);
+  }
   for (const name of skills) {
     const root = join(authoringRoot, "skills", name);
     const body = readFileSync(join(root, "SKILL.md"), "utf8");

@@ -4,9 +4,13 @@ Status: active
 Checked: 2026-08-13  
 Typical scope: project skills, not MCP
 
+Aliases: Matt Pocock Skills, mattpocock/skills, Matt engineering skills
+
 ## Classification
 
 `mattpocock/skills` is a repository of agent skills, not an MCP server. It is installed with the `skills` CLI into project-local agent skill directories. It must not be added to `.codex/config.toml`.
+
+The llm-wiki `$extract-project-experience` workflow uses this collection as a prerequisite. It requires `ask-matt` for routing and `setup-matt-pocock-skills` for repository initialization before experience extraction.
 
 ## Authoritative sources
 

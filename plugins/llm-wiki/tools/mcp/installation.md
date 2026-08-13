@@ -4,7 +4,7 @@ Status: active
 
 ## Before changing configuration
 
-1. Use `$manage-project-tools` and read the current [official Codex MCP documentation](https://developers.openai.com/codex/mcp/) plus the chosen server's authoritative installation source.
+1. Use `$install-project-tools` for a concrete cataloged MCP and read the current [official Codex MCP documentation](https://developers.openai.com/codex/mcp/) plus the chosen server's authoritative installation source.
 2. Inspect the target project's existing `.codex/config.toml` and the current user-level Codex configuration. Preserve unrelated settings.
 3. Choose scope deliberately:
    - project scope for a capability tied to one trusted repository;

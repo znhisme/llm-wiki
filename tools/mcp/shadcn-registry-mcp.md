@@ -4,6 +4,8 @@ Status: active
 Checked: 2026-08-13  
 Typical scope: project
 
+Aliases: shadcn MCP, shadcn Registry MCP, shadcn registry server
+
 ## Need
 
 Browse, search, inspect examples from, and install items from shadcn-compatible registries when building projects that use a `components.json` registry configuration.

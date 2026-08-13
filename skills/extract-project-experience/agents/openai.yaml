@@ -1,0 +1,7 @@
+interface:
+  display_name: "Extract Project Experience"
+  short_description: "Turn reviewed project evidence into reusable knowledge"
+  default_prompt: "Use $extract-project-experience to extract and organize reusable experience from this project with the installed Matt Pocock workflows."
+
+policy:
+  allow_implicit_invocation: false

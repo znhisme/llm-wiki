@@ -17,12 +17,12 @@ The repository separates knowledge by its job and maturity:
 1. Capture raw material in `inbox/` or the active project folder.
 2. Extract the reusable idea into `principles/` when it explains a decision or design heuristic.
 3. Extract repeatable commands into `playbooks/` when the procedure has been verified.
-4. Wrap a stable, agent-facing workflow as a `skills/<name>/SKILL.md`.
+4. Keep stable procedures as knowledge or scripts by default. Add a skill only when it is one of the plugin's explicit user entry points.
 5. Promote a recurring choice into `preferences/` only after multiple projects or strong evidence support it.
-6. When an external capability is needed, use `$manage-project-tools` and the methods under `tools/` to classify, research, install, and configure a current option in the target project. Record concrete reusable tools under the matching `tools/<category>/`; record project-specific adoption under `projects/<project>/tools/`.
+6. When a cataloged external capability is needed, explicitly invoke `$install-project-tools` with its name. It installs only from a concrete matching `tools/` record and returns unsupported when none exists.
 7. Link the source project and the promoted record in both directions.
 
-Use `$contribute-project-knowledge` for external Issue/PR contributions. Ordinary project work and local capture must not publish automatically. Online latest `main` is the default source; cached or plugin-bundled material is an explicit offline fallback only.
+Use `$extract-project-experience` to organize evidence with the installed Matt Pocock flows. Review the draft before separately choosing whether to keep it local, prepare an Issue, or prepare a PR. Ordinary project work must not publish automatically. Online latest `main` is the default source; cached or plugin-bundled material is an explicit offline fallback only.
 
 Do not promote a one-off opinion too early. A project note can remain a project note until a second use or explicit review confirms it is general.
 

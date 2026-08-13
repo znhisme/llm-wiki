@@ -1,7 +1,0 @@
-interface:
-  display_name: "Apply Project Preferences"
-  short_description: "Make decisions using accumulated project knowledge"
-  default_prompt: "Use $apply-project-preferences to compare the options against current project constraints and llm-wiki experience."
-
-policy:
-  allow_implicit_invocation: false

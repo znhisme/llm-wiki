@@ -1,7 +1,0 @@
-interface:
-  display_name: "Contribute Project Knowledge"
-  short_description: "Turn verified project lessons into issues or PRs"
-  default_prompt: "Use $contribute-project-knowledge to extract reusable lessons from this project and prepare a reviewed llm-wiki issue or PR."
-
-policy:
-  allow_implicit_invocation: false
